@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3527">
+<title>Welcome to CAFE GREEN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --cream:#F3EEE3; --ink:#1F3527; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--ink);overflow:hidden}
+  body{color:var(--cream);-webkit-tap-highlight-color:transparent}
+
+  /* 背景動画（ループ） */
+  .bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;
+}
+
+  /* 文字を読みやすくするための影 */
+  .shade{position:fixed;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to bottom, rgba(20,38,27,.78) 0%, rgba(20,38,27,.35) 18%, rgba(20,38,27,0) 32%),
+      linear-gradient(to top,    rgba(20,38,27,.88) 0%, rgba(20,38,27,.55) 20%, rgba(20,38,27,0) 38%);}
+
+  /* 光の粒 */
+  .glow{position:fixed;width:4px;height:4px;border-radius:50%;background:#FFF4CF;
+        box-shadow:0 0 8px 2px rgba(255,236,170,.7);opacity:0;animation:rise 9s ease-in-out infinite}
+  @keyframes rise{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}75%{opacity:.7}100%{opacity:0;transform:translate(14px,-90px)}}
+
+  .top{position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top));text-align:center;
+       text-shadow:0 2px 12px rgba(10,24,16,.55)}
+  .welcome{font-family:'Cinzel',serif;font-weight:500;font-size:13px;letter-spacing:.42em;padding-left:.42em;opacity:.95}
+  .forest{margin-top:10px;font-family:'Cinzel',serif;font-weight:600;font-size:clamp(34px,10.5vw,48px);letter-spacing:.14em;padding-left:.14em;line-height:1}
+  .orn{margin:16px auto 0;width:64px;height:1px;background:rgba(243,238,227,.7);position:relative}
+  .orn::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--cream);transform:translateX(-50%) rotate(45deg)}
+
+  .bottom{position:fixed;left:0;right:0;bottom:0;padding:0 26px calc(24px + env(safe-area-inset-bottom));text-align:center;
+          text-shadow:0 2px 12px rgba(10,24,16,.6)}
+  .thanks{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(24px,7vw,30px);line-height:1.15}
+  .rest{margin-top:6px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(17px,4.8vw,20px);opacity:.92}
+  .info{margin-top:22px;padding-top:10px;border-top:1px solid rgba(243,238,227,.4);display:flex;justify-content:space-between;
+        font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.1em;text-shadow:none}
+  .info b{font-weight:700;letter-spacing:.04em}
+
+  .info span,.info b{white-space:nowrap}
+  @media (max-width:340px){ .info{font-size:9px;letter-spacing:.04em} }
+
+  /* 横長の画面（スマホ横向き・タブレット・PC）：縦長の動画を中央の柱にして、両側はぼかした森 */
+  .backdrop{display:none}
+  @media (min-aspect-ratio: 3/4){
+    .backdrop{display:block;position:fixed;inset:-60px;background:url(poster.jpg) center/cover;filter:blur(28px) brightness(.5) saturate(1.1)}
+    .bg,.shade,.top,.bottom{left:50%;right:auto;width:calc(100vh * 9 / 16);transform:translateX(-50%)}
+    .bg{box-shadow:0 0 60px rgba(0,0,0,.45)}
+    .welcome{font-size:clamp(10px,1.6vh,13px)}
+    .forest{font-size:clamp(22px,5.4vh,48px)}
+    .thanks{font-size:clamp(16px,3.4vh,30px)}
+    .rest{font-size:clamp(12px,2.3vh,20px)}
+    .info{font-size:clamp(7px,1.15vh,10px);letter-spacing:.06em}
+    .top{top:6vh}
+    .bottom{padding-left:12px;padding-right:12px}
+    .info{gap:8px}
+  }
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="backdrop"></div>
+<video class="bg" src="forest.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="森の切り株にコーヒーカップ。リス、子ジカ、フクロウ、ウサギが集まっている"></video>
+<div class="shade"></div>
+
+<span class="glow" style="left:28%;top:46%;animation-delay:0s"></span>
+<span class="glow" style="left:62%;top:40%;animation-delay:-3s"></span>
+<span class="glow" style="left:45%;top:58%;animation-delay:-6s"></span>
+<span class="glow" style="left:18%;top:62%;animation-delay:-4.5s"></span>
+<span class="glow" style="left:74%;top:55%;animation-delay:-1.5s"></span>
+
+<header class="top">
+  <div class="welcome">WELCOME TO</div>
+  <div class="forest">CAFE GREEN</div>
+  <div class="orn"></div>
+</header>
+
+<footer class="bottom">
+  <div class="thanks">Thank you for stopping by.</div>
+  <div class="rest">Rest a while among the trees.</div>
+  <div class="info"><b>IN THE FOREST</b><span>OPEN 8:00–19:00 / CLOSED WED.</span></div>
+</footer>
+
+</body>
+</html>
